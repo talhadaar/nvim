@@ -32,7 +32,9 @@ end, vim.api.nvim_create_namespace "auto_hover")
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
+    -- LspAttach fires once per client; clearing the group keeps one hover per buffer.
     vim.api.nvim_create_autocmd("CursorHold", {
+      group = vim.api.nvim_create_augroup("auto_hover_" .. args.buf, { clear = true }),
       buffer = args.buf,
       callback = function()
         if not vim.g.auto_hover then
