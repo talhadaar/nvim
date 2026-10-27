@@ -1,5 +1,20 @@
 require "nvchad.autocmds"
 
+-- Files over 1MB get the "bigfile" filetype, so treesitter, LSP servers and
+-- indent guides (excluded in plugins/init.lua) never attach to them.
+vim.filetype.add {
+  pattern = {
+    [".*"] = {
+      function(path)
+        if vim.fn.getfsize(path) > 1024 * 1024 then
+          return "bigfile"
+        end
+      end,
+      { priority = math.huge },
+    },
+  },
+}
+
 -- Auto-hover LSP docs when the cursor rests. Fires on CursorHold, so cadence
 -- is vim.o.updatetime (250ms, set by NvChad).
 vim.g.auto_hover = true

@@ -39,6 +39,11 @@ return {
   },
 
   {
+    "lukas-reineke/indent-blankline.nvim",
+    opts = { exclude = { filetypes = { "bigfile" } } },
+  },
+
+  {
     "folke/which-key.nvim",
     opts = function()
       return require "configs.whichkey"
