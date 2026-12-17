@@ -6,8 +6,11 @@ NvChad v2.5 (imported as a plugin) with lazy.nvim.
 - `lua/plugins/init.lua`: plugin specs, treesitter parsers
 - `lua/configs/lspconfig.lua`: enabled LSP servers
 - `lua/configs/conform.lua`: formatters (no format on save)
-- `lua/chadrc.lua`: theme and UI
+- `lua/chadrc.lua`: dark theme and UI
 - `lua/{options,mappings,autocmds}.lua`: editor settings
+
+## Theme
+`lua/autocmds.lua` follows the macOS light/dark appearance at startup and on focus. Its `themes` table picks both themes; keep its dark entry equal to the theme in `chadrc.lua`.
 
 ## Adding a language
 1. Add the LSP server, formatter and parsers in the three files above.
@@ -16,3 +19,4 @@ NvChad v2.5 (imported as a plugin) with lazy.nvim.
 ## Check
 - Lua style: `.stylua.toml`.
 - Verify changes in `nvim --headless`. For LSP, run `:doautocmd User FilePost` and `:e` first, or no server attaches.
+- Headless `+` commands run before `VimEnter`. Fire it yourself to test startup autocmds.
