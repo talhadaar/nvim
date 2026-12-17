@@ -63,3 +63,26 @@ vim.api.nvim_create_autocmd("LspAttach", {
     })
   end,
 })
+
+-- Follow the macOS appearance, checked at startup and when Neovim regains focus.
+-- A theme picked by hand is kept as long as it matches the system's light/dark mode.
+if vim.fn.has "mac" == 1 then
+  local themes = { dark = "dark_horizon", light = "github_light" }
+
+  vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained" }, {
+    callback = function()
+      -- The key only exists in dark mode; in light mode the command fails with no output.
+      vim.system(
+        { "defaults", "read", "-g", "AppleInterfaceStyle" },
+        {},
+        vim.schedule_wrap(function(res)
+          local mode = vim.trim(res.stdout) == "Dark" and "dark" or "light"
+          if vim.o.background ~= mode or require("base46").get_theme_tb "type" ~= mode then
+            require("nvconfig").base46.theme = themes[mode]
+            require("base46").load_all_highlights()
+          end
+        end)
+      )
+    end,
+  })
+end
