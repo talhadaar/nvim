@@ -57,6 +57,7 @@ return {
       ensure_installed = {
         "lua", "luadoc", "printf", "vim", "vimdoc",
         "python", "rust", "toml", "json",
+        "go", "gomod", "gosum", "gowork",
       },
     },
   },

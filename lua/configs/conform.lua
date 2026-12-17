@@ -3,6 +3,7 @@ local options = {
     lua = { "stylua" },
     python = { "ruff_organize_imports", "ruff_format" },
     rust = { "rustfmt" },
+    go = { "goimports" },
     toml = { "taplo" },
     -- css = { "prettier" },
     -- html = { "prettier" },
