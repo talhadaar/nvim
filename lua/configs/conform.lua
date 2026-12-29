@@ -5,8 +5,23 @@ local options = {
     rust = { "rustfmt" },
     go = { "goimports" },
     toml = { "taplo" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    yaml = { "prettier" },
+    sql = { "sql_formatter" },
+    sh = { "shfmt" },
+    bash = { "shfmt" },
     -- css = { "prettier" },
     -- html = { "prettier" },
+  },
+
+  formatters = {
+    -- The default dialect rejects Postgres syntax such as a::int.
+    sql_formatter = { prepend_args = { "-l", "postgresql" } },
   },
 
   -- format_on_save = {

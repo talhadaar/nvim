@@ -15,6 +15,9 @@ vim.filetype.add {
   },
 }
 
+-- .env files have no parser of their own; bash highlights them.
+vim.treesitter.language.register("bash", "env")
+
 -- Auto-hover LSP docs when the cursor rests. Fires on CursorHold, so cadence
 -- is vim.o.updatetime (250ms, set by NvChad).
 vim.g.auto_hover = true
