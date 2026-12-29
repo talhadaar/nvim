@@ -20,3 +20,10 @@ NvChad v2.5 (imported as a plugin) with lazy.nvim.
 - Lua style: `.stylua.toml`.
 - Verify changes in `nvim --headless`. For LSP, run `:doautocmd User FilePost` and `:e` first, or no server attaches.
 - Headless `+` commands run before `VimEnter`. Fire it yourself to test startup autocmds.
+
+## Commits
+Subject line of max 70 chars, a blank line, then a 2 line decision log in the body:
+```
+Decision: <what was chosen>
+Why: <the reason, or the option rejected>
+```
